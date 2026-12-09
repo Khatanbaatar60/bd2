@@ -1,0 +1,305 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="design"/>
+        <attribute name="authors" value="APL121 student"/>
+        <attribute name="about" value="Savings account manager - design for main.c"/>
+        <attribute name="saved" value="2026-12-09 11:59:00 PM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Hadgalamjiin dansnii menejer. struct bhgui tul parallel massiv ashiglav."/>
+            <declare name="ids" type="String" array="True" size="100"/>
+            <declare name="owners" type="String" array="True" size="100"/>
+            <declare name="balances" type="Real" array="True" size="100"/>
+            <declare name="rates" type="Real" array="True" size="100"/>
+            <declare name="count" type="Integer" array="False" size=""/>
+            <declare name="choice" type="Integer" array="False" size=""/>
+            <declare name="idx" type="Integer" array="False" size=""/>
+            <declare name="years" type="Integer" array="False" size=""/>
+            <declare name="id" type="String" array="False" size=""/>
+            <declare name="owner" type="String" array="False" size=""/>
+            <declare name="bal" type="Real" array="False" size=""/>
+            <declare name="rate" type="Real" array="False" size=""/>
+            <declare name="amt" type="Real" array="False" size=""/>
+            <declare name="result" type="Real" array="False" size=""/>
+            <assign variable="count" expression="0"/>
+            <comment text="C programm: gariin ehlehed data/accounts.txt-ees achaalna (fopen/fscanf)"/>
+            <do expression="choice != 0">
+            <body>
+                <output expression="1 Add 2 List 3 Deposit 4 Withdraw 5 Search 6 Sort 7 Compound 8 Delete 0 Exit" newline="True"/>
+                <input variable="choice"/>
+                <comment text="switch(choice) - nested if-eer zurlav"/>
+                <if expression="choice == 1">
+                <then>
+                    <input variable="id"/>
+                    <assign variable="idx" expression="findIndex(ids, count, id)"/>
+                    <if expression="idx &gt;= 0">
+                    <then>
+                        <output expression="Duplicate ID" newline="True"/>
+                    </then>
+                    <else>
+                        <input variable="owner"/>
+                        <input variable="bal"/>
+                        <input variable="rate"/>
+                        <assign variable="ids[count]" expression="id"/>
+                        <assign variable="owners[count]" expression="owner"/>
+                        <assign variable="balances[count]" expression="bal"/>
+                        <assign variable="rates[count]" expression="rate"/>
+                        <assign variable="count" expression="count + 1"/>
+                    </else>
+                    </if>
+                </then>
+                <else>
+                    <if expression="choice == 2">
+                    <then>
+                        <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                        <body>
+                            <output expression='ids[i] &amp; " " &amp; balances[i] &amp; " " &amp; rates[i] &amp; " " &amp; owners[i]' newline="True"/>
+                        </body>
+                        </for>
+                    </then>
+                    <else>
+                        <if expression="choice == 3">
+                        <then>
+                            <input variable="id"/>
+                            <assign variable="idx" expression="findIndex(ids, count, id)"/>
+                            <if expression="idx &lt; 0">
+                            <then>
+                                <output expression="Not found" newline="True"/>
+                            </then>
+                            <else>
+                                <input variable="amt"/>
+                                <if expression="amt &gt; 0">
+                                <then>
+                                    <call expression="changeBalance(balances, idx, amt)"/>
+                                    <output expression='"New balance: " &amp; balances[idx]' newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="Invalid amount" newline="True"/>
+                                </else>
+                                </if>
+                            </else>
+                            </if>
+                        </then>
+                        <else>
+                            <if expression="choice == 4">
+                            <then>
+                                <input variable="id"/>
+                                <assign variable="idx" expression="findIndex(ids, count, id)"/>
+                                <if expression="idx &lt; 0">
+                                <then>
+                                    <output expression="Not found" newline="True"/>
+                                </then>
+                                <else>
+                                    <input variable="amt"/>
+                                    <if expression="amt &gt; 0 and amt &lt;= balances[idx]">
+                                    <then>
+                                        <call expression="changeBalance(balances, idx, -amt)"/>
+                                        <output expression='"New balance: " &amp; balances[idx]' newline="True"/>
+                                    </then>
+                                    <else>
+                                        <output expression="Invalid amount / insufficient funds" newline="True"/>
+                                    </else>
+                                    </if>
+                                </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="choice == 5">
+                                <then>
+                                    <input variable="id"/>
+                                    <assign variable="idx" expression="findIndex(ids, count, id)"/>
+                                    <if expression="idx &lt; 0">
+                                    <then>
+                                        <output expression="Not found" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <output expression='ids[idx] &amp; " " &amp; owners[idx] &amp; " " &amp; balances[idx]' newline="True"/>
+                                    </else>
+                                    </if>
+                                </then>
+                                <else>
+                                    <if expression="choice == 6">
+                                    <then>
+                                        <call expression="sortByBalance(ids, owners, balances, rates, count)"/>
+                                        <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                                        <body>
+                                            <output expression='ids[i] &amp; " " &amp; balances[i] &amp; " " &amp; rates[i] &amp; " " &amp; owners[i]' newline="True"/>
+                                        </body>
+                                        </for>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 7">
+                                        <then>
+                                            <input variable="id"/>
+                                            <assign variable="idx" expression="findIndex(ids, count, id)"/>
+                                            <if expression="idx &lt; 0">
+                                            <then>
+                                                <output expression="Not found" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <input variable="years"/>
+                                                <if expression="years &gt;= 1 and years &lt;= 50">
+                                                <then>
+                                                    <assign variable="result" expression="compound(balances[idx], rates[idx], years)"/>
+                                                    <output expression='"After " &amp; years &amp; " years: " &amp; result' newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <output expression="Invalid years" newline="True"/>
+                                                </else>
+                                                </if>
+                                            </else>
+                                            </if>
+                                        </then>
+                                        <else>
+                                            <if expression="choice == 8">
+                                            <then>
+                                                <input variable="id"/>
+                                                <assign variable="idx" expression="findIndex(ids, count, id)"/>
+                                                <if expression="idx &lt; 0">
+                                                <then>
+                                                    <output expression="Not found" newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <for variable="i" start="idx" end="count - 2" direction="inc" step="1">
+                                                    <body>
+                                                        <assign variable="ids[i]" expression="ids[i + 1]"/>
+                                                        <assign variable="owners[i]" expression="owners[i + 1]"/>
+                                                        <assign variable="balances[i]" expression="balances[i + 1]"/>
+                                                        <assign variable="rates[i]" expression="rates[i + 1]"/>
+                                                    </body>
+                                                    </for>
+                                                    <assign variable="count" expression="count - 1"/>
+                                                </else>
+                                                </if>
+                                            </then>
+                                            <else>
+                                                <if expression="choice == 0">
+                                                <then>
+                                                    <output expression="Saving and exit" newline="True"/>
+                                                </then>
+                                                <else>
+
+                                                </else>
+                                                </if>
+                                            </else>
+                                            </if>
+                                        </else>
+                                        </if>
+                                    </else>
+                                    </if>
+                                </else>
+                                </if>
+                            </else>
+                            </if>
+                        </else>
+                        </if>
+                    </else>
+                    </if>
+                </else>
+                </if>
+            </body>
+            </do>
+            <comment text="C programm: garahad data/accounts.txt-d hadgalna (fopen/fprintf)"/>
+        </body>
+    </function>
+    <function name="findIndex" type="Integer" variable="r">
+        <parameters>
+            <parameter name="ids" type="String" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+            <parameter name="key" type="String" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="r" type="Integer" array="False" size=""/>
+            <assign variable="r" expression="-1"/>
+            <for variable="i" start="0" end="n - 1" direction="inc" step="1">
+            <body>
+                <if expression="ids[i] == key">
+                <then>
+                    <assign variable="r" expression="i"/>
+                </then>
+                <else>
+
+                </else>
+                </if>
+            </body>
+            </for>
+            <return expression="r"/>
+        </body>
+    </function>
+    <function name="changeBalance" type="None" variable="">
+        <parameters>
+            <parameter name="balances" type="Real" array="True"/>
+            <parameter name="idx" type="Integer" array="False"/>
+            <parameter name="amt" type="Real" array="False"/>
+        </parameters>
+        <body>
+            <assign variable="balances[idx]" expression="balances[idx] + amt"/>
+        </body>
+    </function>
+    <function name="compound" type="Real" variable="r">
+        <parameters>
+            <parameter name="p" type="Real" array="False"/>
+            <parameter name="rate" type="Real" array="False"/>
+            <parameter name="years" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="r" type="Real" array="False" size=""/>
+            <comment text="recursion"/>
+            <if expression="years == 0">
+            <then>
+                <assign variable="r" expression="p"/>
+            </then>
+            <else>
+                <assign variable="r" expression="compound(p * (1 + rate / 100), rate, years - 1)"/>
+            </else>
+            </if>
+            <return expression="r"/>
+        </body>
+    </function>
+    <function name="sortByBalance" type="None" variable="">
+        <parameters>
+            <parameter name="ids" type="String" array="True"/>
+            <parameter name="owners" type="String" array="True"/>
+            <parameter name="balances" type="Real" array="True"/>
+            <parameter name="rates" type="Real" array="True"/>
+            <parameter name="n" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="j" type="Integer" array="False" size=""/>
+            <declare name="tmpS" type="String" array="False" size=""/>
+            <declare name="tmpR" type="Real" array="False" size=""/>
+            <for variable="i" start="0" end="n - 2" direction="inc" step="1">
+            <body>
+                <for variable="j" start="0" end="n - 2 - i" direction="inc" step="1">
+                <body>
+                    <if expression="balances[j] &lt; balances[j + 1]">
+                    <then>
+                        <assign variable="tmpS" expression="ids[j]"/>
+                        <assign variable="ids[j]" expression="ids[j + 1]"/>
+                        <assign variable="ids[j + 1]" expression="tmpS"/>
+                        <assign variable="tmpS" expression="owners[j]"/>
+                        <assign variable="owners[j]" expression="owners[j + 1]"/>
+                        <assign variable="owners[j + 1]" expression="tmpS"/>
+                        <assign variable="tmpR" expression="balances[j]"/>
+                        <assign variable="balances[j]" expression="balances[j + 1]"/>
+                        <assign variable="balances[j + 1]" expression="tmpR"/>
+                        <assign variable="tmpR" expression="rates[j]"/>
+                        <assign variable="rates[j]" expression="rates[j + 1]"/>
+                        <assign variable="rates[j + 1]" expression="tmpR"/>
+                    </then>
+                    <else>
+
+                    </else>
+                    </if>
+                </body>
+                </for>
+            </body>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
